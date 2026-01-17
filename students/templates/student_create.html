@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if student %}Update{% else %}Create{% endif %} Student</h1>
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name" value="{{ student.name|default_if_none:'' }}"><br>
+    Student ID: <input type="text" name="student_id" value="{{ student.student_id|default_if_none:'' }}"><br>
+    Year: <input type="text" name="year" value="{{ student.year|default_if_none:'' }}"><br>
+    Department: <input type="text" name="department" value="{{ student.department|default_if_none:'' }}"><br>
+    Semester: <input type="text" name="semester" value="{{ student.semester|default_if_none:'' }}"><br>
+    <button type="submit">{% if student %}Update{% else %}Create{% endif %}</button>
+</form>
+{% endblock %}
